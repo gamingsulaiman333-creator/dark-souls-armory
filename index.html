@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dark Souls III Interactive Armory — Explore armor sets and weapons from the world of Dark Souls III." />
+  <title>Dark Souls III — Armory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== FRONT PAGE ===== -->
+  <div id="front-page" class="screen active">
+    <div class="front-bg"></div>
+    <div class="front-vignette"></div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="front-content">
+      <h1 class="game-title">
+        Dark Souls
+        <span>III</span>
+      </h1>
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <p class="touch-text">Touch Anywhere to Begin</p>
+    </div>
+  </div>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loading-screen" class="screen">
+    <div class="bonfire-container">
+      <div class="bonfire">
+        <div class="flame-glow"></div>
+        <div class="flame-group">
+          <div class="flame"></div>
+          <div class="flame"></div>
+          <div class="flame"></div>
+          <div class="flame"></div>
+        </div>
+        <div class="bonfire-sword"></div>
+        <div class="bonfire-base"></div>
+      </div>
+      <div class="loading-text">
+        Loading
+        <span class="loading-dots">
+          <span></span><span></span><span></span>
+        </span>
+      </div>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN MENU ===== -->
+  <div id="main-menu" class="screen">
+    <div class="menu-container">
+      <div>
+        <h2 class="menu-title">Armory</h2>
+        <p class="menu-subtitle">Select a Category</p>
+      </div>
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <div class="menu-items">
+        <button class="menu-item" data-target="armor-categories" id="btn-armor">
+          <span class="item-indicator"></span>
+          🛡️ Armor Sets
+        </button>
+        <button class="menu-item" data-target="weapon-categories" id="btn-weapons">
+          <span class="item-indicator"></span>
+          ⚔️ Weapons
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ARMOR CATEGORIES ===== -->
+  <div id="armor-categories" class="screen">
+    <div class="category-container">
+      <h2 class="category-title">Armor Sets</h2>
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <div class="category-items">
+        <button class="category-item" data-category="helmet">
+          <span class="cat-icon">⛑️</span> Helmets
+        </button>
+        <button class="category-item" data-category="chest">
+          <span class="cat-icon">🦺</span> Chest Armor
+        </button>
+        <button class="category-item" data-category="gloves">
+          <span class="cat-icon">🧤</span> Gloves
+        </button>
+        <button class="category-item" data-category="pants">
+          <span class="cat-icon">👢</span> Leggings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WEAPON CATEGORIES ===== -->
+  <div id="weapon-categories" class="screen">
+    <div class="category-container">
+      <h2 class="category-title">Weapons</h2>
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <div class="category-items">
+        <button class="category-item" data-category="sword">
+          <span class="cat-icon">🗡️</span> Swords
+        </button>
+        <button class="category-item" data-category="dagger">
+          <span class="cat-icon">🔪</span> Daggers
+        </button>
+        <button class="category-item" data-category="greatsword">
+          <span class="cat-icon">⚔️</span> Greatswords
+        </button>
+        <button class="category-item" data-category="catalyst">
+          <span class="cat-icon">🔮</span> Catalysts
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ITEM GRID ===== -->
+  <div id="grid-screen" class="screen">
+    <div class="grid-container">
+      <div class="grid-header">
+        <h2 class="grid-title" id="grid-title"></h2>
+        <p class="grid-subtitle" id="grid-subtitle"></p>
+      </div>
+      <div class="items-grid" id="items-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL MODAL ===== -->
+  <div class="detail-modal" id="detail-modal">
+    <div class="detail-card">
+      <button class="detail-close" id="detail-close">✕</button>
+      <div class="detail-image" id="detail-image">
+        <span class="detail-icon" id="detail-icon"></span>
+      </div>
+      <div class="detail-body">
+        <h3 class="detail-name" id="detail-name"></h3>
+        <p class="detail-type" id="detail-type"></p>
+        <div class="detail-ornament">
+          <div class="detail-ornament-line"></div>
+          <div class="detail-ornament-dot"></div>
+          <div class="detail-ornament-line"></div>
+        </div>
+        <div class="stats-section" id="stats-section">
+          <p class="stats-title">Statistics</p>
+          <div id="stats-container"></div>
+        </div>
+        <div class="detail-description">
+          <p class="description-label">Lore</p>
+          <p class="description-text" id="detail-description"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BACK BUTTON ===== -->
+  <button class="back-btn" id="back-btn">
+    <span class="back-arrow">←</span>
+    <span>Back</span>
+  </button>
+
+  <!-- ===== AMBIENT ===== -->
+  <div class="screen-vignette"></div>
+  <div class="ambient-particles" id="ambient-particles"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
